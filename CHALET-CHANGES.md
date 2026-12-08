@@ -185,6 +185,23 @@ in the form URL so the visitor doesn't answer twice.
 
 ---
 
+## 7. Spammer Block (time zone, Caddy)
+
+**Purpose:** Stop a fake-lead spammer (2026-12-08) who rotates proxies and cookies, including when he
+opens the form URL directly instead of through getchalet.com.
+
+| File | Change |
+|------|--------|
+| `packages/server/view/index.html` | Small inline script at the top of `<head>`: a browser whose clock is in a blocked time zone (`Asia/Beirut`, `Africa/Cairo`) gets the `.getchalet.com` cookie `cv_hold=1` and reloads. Same list as chalet-nextjs `app/layout.tsx`. |
+| `Caddyfile` | Returns 403 for `cv_hold=1`, the spammer's browser ids (form URL hidden fields or cookies) and a Google Ads click id he reused. |
+
+### Merge Notes
+
+- `index.html`: append-only block after `<meta charset>`. Re-apply if upstream restructures the shell.
+- `Caddyfile`: Chalet-only file, no upstream conflict.
+
+---
+
 ## Files NOT Changed (and why)
 
 These files are commonly assumed to need changes but are deliberately untouched:

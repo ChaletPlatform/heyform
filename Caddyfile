@@ -13,6 +13,33 @@ forms.getchalet.com {
         }
     }
 
+    # Blocked visitors (repeated fake realtor-form leads, 2026-12-08). Matched on the browser ids
+    # our site passes to the form (in the form URL and as .getchalet.com cookies) and on a Google
+    # Ads click id they reused. Same ids as BLOCKED_VISITOR_IDS in chalet-nextjs middleware.ts and
+    # the n8n form_blocklist table. Add an id to every matcher below to block it. cv_hold=1 is set
+    # on .getchalet.com for browsers in a blocked time zone (chalet-nextjs app/layout.tsx).
+    @blocked_flag header_regexp Cookie "(^|; )cv_hold=1"
+    @blocked_cookie header_regexp Cookie "(ahoy_visitor|anon_user_id)=(01a19810-6c1b-75e9-a3c6-9aa109297a3c|5328166b-ae2b-4751-80e6-e03583268980|01a2571d-2f20-7d44-8f77-8d7d03085d64|6ced78c3-2d4f-4eb3-bfc2-e6a2494599a2)"
+    @blocked_anon query anon_user_id=01a19810-6c1b-75e9-a3c6-9aa109297a3c anon_user_id=01a2571d-2f20-7d44-8f77-8d7d03085d64
+    @blocked_ahoy query ahoy_visitor=5328166b-ae2b-4751-80e6-e03583268980 ahoy_visitor=6ced78c3-2d4f-4eb3-bfc2-e6a2494599a2
+    @blocked_gclid query gclid=CjwKCAiA8t7YBhB2EiwAzCSaBPbMhpf5lBkaF8LL2VJ665M2uzox_LoNOvSG0paj7ixgzvsTrwBaKRoC3UYQAvD_BwE
+
+    handle @blocked_flag {
+        respond "Forbidden" 403
+    }
+    handle @blocked_cookie {
+        respond "Forbidden" 403
+    }
+    handle @blocked_anon {
+        respond "Forbidden" 403
+    }
+    handle @blocked_ahoy {
+        respond "Forbidden" 403
+    }
+    handle @blocked_gclid {
+        respond "Forbidden" 403
+    }
+
     handle {
         reverse_proxy heyform-blue:9157 heyform-green:9157 {
             health_uri /health/ready

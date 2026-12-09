@@ -2,20 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <!-- Chalet: blocked time zones (same list as chalet-nextjs app/layout.tsx). A browser whose clock
-       is in one gets the .getchalet.com cv_hold cookie and reloads; Caddy then answers 403. Stops a
-       spammer who opens the form URL directly, skipping getchalet.com (2026-12-08). -->
-  <script>
-    ;(function () {
-      try {
-        var z = Intl.DateTimeFormat().resolvedOptions().timeZone
-        if (['Asia/Beirut', 'Africa/Cairo'].indexOf(z) < 0 || /(?:^|; )cv_hold=1/.test(document.cookie)) return
-        var d = /getchalet\.com$/.test(location.hostname) ? '; domain=.getchalet.com' : ''
-        document.cookie = 'cv_hold=1; path=/; max-age=31536000; SameSite=Lax' + d
-        if (/(?:^|; )cv_hold=1/.test(document.cookie)) location.replace(location.href)
-      } catch (e) {}
-    })()
-  </script>
   <title>HeyForm</title>
   <link href="https://cdnjs.cloudflare.com" rel="dns-prefetch" />
   <link href="https://js.stripe.com" rel="dns-prefetch" />

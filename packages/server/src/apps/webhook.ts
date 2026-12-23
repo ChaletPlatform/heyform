@@ -30,7 +30,9 @@ export default {
           fields: form.fields,
           answers: submission.answers,
           hiddenFields: submission.hiddenFields,
-          variables: submission.variables
+          variables: submission.variables,
+          // Visitor IP: n8n sends it to Meta with the Lead event (client_ip_address)
+          ip: submission.ip
         }
       })
       .text()
